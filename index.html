@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartDolap | AI Destekli Sürdürülebilir Mutfak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .screenshot-item {
+        display: none;
+        position: relative;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      .screenshot-item.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .slider-dot.active {
+        background-color: #22c55e !important;
+        width: 2rem !important;
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-900 text-white font-sans">
+    <nav class="container mx-auto p-6 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img
+          src="SmartDolap.jpeg"
+          alt="SmartDolap Logo"
+          class="h-12 w-12 rounded-lg shadow-lg shadow-green-500/50"
+        />
+        <span
+          class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-blue-500"
+          >SmartDolap</span
+        >
+      </div>
+      <a
+        href="#contact"
+        class="hidden md:block bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-full font-medium transition"
+        >İletişime Geç</a
+      >
+    </nav>
+
+    <header
+      class="container mx-auto px-6 py-20 text-center md:text-left flex flex-col md:flex-row items-center"
+    >
+      <div class="md:w-1/2">
+        <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+          Gıda İsrafını Önleyen <br />
+          <span class="text-green-400">Yapay Zeka Şefi</span>
+        </h1>
+        <p class="text-gray-400 text-lg mb-8">
+          SmartDolap, evdeki malzemelere göre "Atıksız Tarifler" üreten ve
+          market alışverişini yapay zeka ile yöneten akıllı mutfak asistanıdır.
+        </p>
+        <div
+          class="flex flex-col md:flex-row gap-4 justify-center md:justify-start"
+        >
+          <a
+            href="#mvp-video"
+            class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition"
+          >
+            <i class="fas fa-play-circle"></i> Demo İncele
+          </a>
+          <a
+            href="#features"
+            class="border border-gray-600 hover:border-gray-400 px-8 py-3 rounded-lg font-bold transition"
+          >
+            Nasıl Çalışır?
+          </a>
+        </div>
+      </div>
+      <div class="md:w-1/2 mt-12 md:mt-0 relative">
+        <div
+          class="absolute inset-0 bg-green-500 blur-[100px] opacity-20"
+        ></div>
+        <!-- App Screenshots Slider -->
+        <div class="relative max-w-sm mx-auto">
+          <div
+            id="screenshot-slider"
+            class="relative overflow-hidden rounded-3xl"
+          >
+            <!-- Screenshot 1: Tarifler -->
+            <div class="screenshot-item active">
+              <img
+                src="screenshots/app-tarifler.png"
+                alt="AI Şef Tarif Önerileri"
+                class="w-full h-auto rounded-3xl shadow-2xl border-4 border-gray-700"
+              />
+            </div>
+            <!-- Screenshot 2: Dolap -->
+            <div class="screenshot-item">
+              <img
+                src="screenshots/app-dolap.png"
+                alt="Akıllı Dolap Takibi"
+                class="w-full h-auto rounded-3xl shadow-2xl border-4 border-gray-700"
+              />
+            </div>
+            <!-- Screenshot 3: AI Öneri -->
+            <div class="screenshot-item">
+              <img
+                src="screenshots/app-ai-oneri.png"
+                alt="Malzemelere Göre Tarif"
+                class="w-full h-auto rounded-3xl shadow-2xl border-4 border-gray-700"
+              />
+            </div>
+            <!-- Screenshot 4: Tarif Detay -->
+            <div class="screenshot-item">
+              <img
+                src="screenshots/app-tarif-detay.png"
+                alt="Adım Adım Rehber"
+                class="w-full h-auto rounded-3xl shadow-2xl border-4 border-gray-700"
+              />
+            </div>
+            <!-- Screenshot 5: Aile Paylaşım -->
+            <div class="screenshot-item">
+              <img
+                src="screenshots/app-aile-paylasim.png"
+                alt="Aile İle Dolap Paylaşımı"
+                class="w-full h-auto rounded-3xl shadow-2xl border-4 border-gray-700"
+              />
+            </div>
+            <!-- Screenshot 6: Paylaşılan Tarifler -->
+            <div class="screenshot-item">
+              <img
+                src="screenshots/app-paylasilan-tarif.png"
+                alt="Paylaşılan Tarifler"
+                class="w-full h-auto rounded-3xl shadow-2xl border-4 border-gray-700"
+              />
+            </div>
+          </div>
+
+          <!-- Slider Dots -->
+          <div class="flex justify-center gap-3 mt-8">
+            <button
+              onclick="goToSlide(0)"
+              class="slider-dot active w-2.5 h-2.5 rounded-full bg-gray-500 transition-all duration-300 hover:scale-125"
+            ></button>
+            <button
+              onclick="goToSlide(1)"
+              class="slider-dot w-2.5 h-2.5 rounded-full bg-gray-500 transition-all duration-300 hover:scale-125"
+            ></button>
+            <button
+              onclick="goToSlide(2)"
+              class="slider-dot w-2.5 h-2.5 rounded-full bg-gray-500 transition-all duration-300 hover:scale-125"
+            ></button>
+            <button
+              onclick="goToSlide(3)"
+              class="slider-dot w-2.5 h-2.5 rounded-full bg-gray-500 transition-all duration-300 hover:scale-125"
+            ></button>
+            <button
+              onclick="goToSlide(4)"
+              class="slider-dot w-2.5 h-2.5 rounded-full bg-gray-500 transition-all duration-300 hover:scale-125"
+            ></button>
+            <button
+              onclick="goToSlide(5)"
+              class="slider-dot w-2.5 h-2.5 rounded-full bg-gray-500 transition-all duration-300 hover:scale-125"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="features" class="bg-gray-800 py-20">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold mb-4">Sorun ve Çözüm</h2>
+          <p class="text-gray-400">
+            Türkiye'de her yıl 18 milyon ton gıda evlerde israf ediliyor.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="bg-gray-900 p-8 rounded-2xl border border-gray-700 hover:border-green-500 transition"
+          >
+            <div
+              class="bg-green-500/10 w-14 h-14 rounded-full flex items-center justify-center text-green-400 mb-6"
+            >
+              <i class="fas fa-trash-alt text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">İsrafı Önler</h3>
+            <p class="text-gray-400">
+              SKT takibi yapar ve ürün bozulmadan önce uyarı vererek gıdanın
+              çöpe gitmesini engeller.
+            </p>
+          </div>
+          <div
+            class="bg-gray-900 p-8 rounded-2xl border border-gray-700 hover:border-blue-500 transition"
+          >
+            <div
+              class="bg-blue-500/10 w-14 h-14 rounded-full flex items-center justify-center text-blue-400 mb-6"
+            >
+              <i class="fas fa-robot text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">AI Şef (Generative Chef)</h3>
+            <p class="text-gray-400">
+              "Dolapta sadece yumurta ve domates var" deyin, yapay zeka size
+              özel atıksız tarifler üretsin.
+            </p>
+          </div>
+          <div
+            class="bg-gray-900 p-8 rounded-2xl border border-gray-700 hover:border-purple-500 transition"
+          >
+            <div
+              class="bg-purple-500/10 w-14 h-14 rounded-full flex items-center justify-center text-purple-400 mb-6"
+            >
+              <i class="fas fa-chart-line text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">B2B Veri İçgörüsü</h3>
+            <p class="text-gray-400">
+              Market zincirleri için ev içi tüketim verisi ve otomatik sipariş
+              entegrasyonu sağlar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MVP Video Section -->
+    <section
+      id="mvp-video"
+      class="bg-gradient-to-b from-gray-900 to-gray-800 py-20"
+    >
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold mb-4">
+            <span class="text-green-400">MVP</span> Tanıtım Videosu
+          </h2>
+          <p class="text-gray-400 text-lg">
+            SmartDolap'ın nasıl çalıştığını ve özelliklerini keşfedin
+          </p>
+        </div>
+        <div class="max-w-4xl mx-auto">
+          <div class="relative" style="padding-bottom: 56.25%; height: 0">
+            <iframe
+              src="https://drive.google.com/file/d/1-DODlTwbfrU3Rug9ECy2hBe8NKi-Qqor/preview"
+              class="absolute top-0 left-0 w-full h-full rounded-2xl border border-gray-700 shadow-2xl"
+              allow="autoplay"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-20 container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Nasıl Çalışır?</h2>
+        <p class="text-gray-400">3 basit adımda akıllı mutfak deneyimi</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div
+            class="bg-gradient-to-br from-green-500 to-green-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold"
+          >
+            1
+          </div>
+          <h3 class="text-xl font-bold mb-4">Ürünleri Ekle</h3>
+          <p class="text-gray-400">
+            Fotoğraf çek, barkod tara veya sesli komut ver. AI otomatik olarak
+            ürünleri tanıyıp SKT'yi izlemeye başlar.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div
+            class="bg-gradient-to-br from-blue-500 to-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold"
+          >
+            2
+          </div>
+          <h3 class="text-xl font-bold mb-4">Tarif Al</h3>
+          <p class="text-gray-400">
+            "Bugün ne pişirsem?" AI Şef, dolabındaki malzemelere göre atıksız
+            tarifler önerir ve adım adım rehberlik eder.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div
+            class="bg-gradient-to-br from-purple-500 to-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold"
+          >
+            3
+          </div>
+          <h3 class="text-xl font-bold mb-4">Akıllı Alışveriş</h3>
+          <p class="text-gray-400">
+            Eksik ürünleri tespit et, AI'dan alışveriş listesi oluştur ve market
+            entegrasyonu ile sipariş ver.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="bg-gray-800 py-20">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold mb-4">Etki & Potansiyel</h2>
+        </div>
+        <div class="grid md:grid-cols-4 gap-8 text-center">
+          <div>
+            <div class="text-4xl font-bold text-green-400 mb-2">18M</div>
+            <p class="text-gray-400">Ton/yıl gıda israfı (TR)</p>
+          </div>
+          <div>
+            <div class="text-4xl font-bold text-blue-400 mb-2">25M+</div>
+            <p class="text-gray-400">Hane sayısı (Türkiye)</p>
+          </div>
+          <div>
+            <div class="text-4xl font-bold text-purple-400 mb-2">₺10K+</div>
+            <p class="text-gray-400">Aylık tasarruf/hane</p>
+          </div>
+          <div>
+            <div class="text-4xl font-bold text-yellow-400 mb-2">B2B</div>
+            <p class="text-gray-400">Market entegrasyonu</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section class="py-20 container mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2">
+          <h2 class="text-3xl font-bold mb-6">Güçlü Teknoloji Altyapısı</h2>
+          <ul class="space-y-4">
+            <li class="flex items-center gap-4">
+              <i class="fab fa-react text-blue-400 text-2xl w-8"></i>
+              <span
+                ><strong>Flutter:</strong> iOS & Android Cross-Platform Yüksek
+                Performans</span
+              >
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fab fa-node text-green-500 text-2xl w-8"></i>
+              <span
+                ><strong>Node.js:</strong> Ölçeklenebilir Bulut Mimarisi</span
+              >
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-brain text-purple-500 text-2xl w-8"></i>
+              <span
+                ><strong>Fine-Tuned AI:</strong> Yerel ve global mutfaklar için
+                özelleştirilmiş model</span
+              >
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fas fa-database text-orange-500 text-2xl w-8"></i>
+              <span
+                ><strong>Cloud-Native:</strong> Yüksek erişilebilirlik ve
+                güvenlik</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="md:w-1/2 bg-gray-800 p-8 rounded-2xl">
+          <h3 class="text-xl font-bold mb-4">Gelecek Vizyonu</h3>
+          <p class="text-gray-400 mb-4">
+            Yatırım sonrası hedefimiz, sadece genel geçer modeller yerine,
+            kullanıcı damak tadını öğrenen ve Netflix benzeri öneri sunan
+            <strong>Recommendation Engine</strong> geliştirmektir.
+          </p>
+          <div class="h-2 bg-gray-700 rounded-full mt-6">
+            <div class="h-2 bg-blue-500 rounded-full w-3/4"></div>
+          </div>
+          <div class="flex justify-between text-sm text-gray-500 mt-2">
+            <span>MVP Hazır</span>
+            <span>Global Scale</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="bg-gray-800 py-20">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold mb-4">Ürün Yol Haritası</h2>
+          <p class="text-gray-400">Kısa ve uzun vadeli hedeflerimiz</p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+          <div class="space-y-8">
+            <!-- Q1 2026 -->
+            <div class="flex gap-6 items-start">
+              <div
+                class="flex-shrink-0 w-32 text-right text-green-400 font-bold"
+              >
+                Q1 2026
+              </div>
+              <div
+                class="flex-grow bg-gray-900 p-6 rounded-xl border border-green-500"
+              >
+                <h4 class="font-bold text-lg mb-2">MVP Launch & Beta Test</h4>
+                <p class="text-gray-400">
+                  İlk kullanıcı grubu ile test, geri bildirim toplama ve
+                  iyileştirme
+                </p>
+              </div>
+            </div>
+
+            <!-- Q2 2026 -->
+            <div class="flex gap-6 items-start">
+              <div
+                class="flex-shrink-0 w-32 text-right text-blue-400 font-bold"
+              >
+                Q2 2026
+              </div>
+              <div
+                class="flex-grow bg-gray-900 p-6 rounded-xl border border-blue-500"
+              >
+                <h4 class="font-bold text-lg mb-2">Market Entegrasyonu</h4>
+                <p class="text-gray-400">
+                  Migros, Carrefour gibi büyük marketlerle B2B anlaşmaları ve
+                  API entegrasyonu
+                </p>
+              </div>
+            </div>
+
+            <!-- Q3 2026 -->
+            <div class="flex gap-6 items-start">
+              <div
+                class="flex-shrink-0 w-32 text-right text-purple-400 font-bold"
+              >
+                Q3 2026
+              </div>
+              <div
+                class="flex-grow bg-gray-900 p-6 rounded-xl border border-purple-500"
+              >
+                <h4 class="font-bold text-lg mb-2">AI Personalization</h4>
+                <p class="text-gray-400">
+                  Kullanıcı tercihlerini öğrenen akıllı öneri motoru ve sesli
+                  asistan entegrasyonu
+                </p>
+              </div>
+            </div>
+
+            <!-- 2027 -->
+            <div class="flex gap-6 items-start">
+              <div
+                class="flex-shrink-0 w-32 text-right text-yellow-400 font-bold"
+              >
+                2027
+              </div>
+              <div
+                class="flex-grow bg-gray-900 p-6 rounded-xl border border-yellow-500"
+              >
+                <h4 class="font-bold text-lg mb-2">Global Expansion</h4>
+                <p class="text-gray-400">
+                  Avrupa ve Orta Doğu pazarlarına açılım, çoklu dil ve mutfak
+                  desteği
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 container mx-auto px-6">
+      <div
+        class="bg-gradient-to-r from-green-500 to-blue-600 rounded-3xl p-12 text-center"
+      >
+        <h2 class="text-4xl font-bold mb-4">
+          Geleceğin Mutfağını Birlikte İnşa Edelim
+        </h2>
+        <p class="text-lg mb-8 opacity-90">
+          SmartDolap ile gıda israfını azaltmak ve sürdürülebilir bir gelecek
+          yaratmak için güçlerimizi birleştirelim.
+        </p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center">
+          <a
+            href="mailto:gkandth@gmail.com"
+            class="bg-white text-gray-900 hover:bg-gray-100 px-8 py-4 rounded-lg font-bold transition inline-flex items-center justify-center gap-2"
+          >
+            <i class="fas fa-envelope"></i>
+            Yatırımcı Olun
+          </a>
+          <a
+            href="https://www.linkedin.com/in/gokhan-birkin/"
+            class="border-2 border-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-lg font-bold transition inline-flex items-center justify-center gap-2"
+          >
+            <i class="fab fa-linkedin"></i>
+            LinkedIn'de Bağlantı Kurun
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="bg-black py-12 border-t border-gray-800">
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-2xl font-bold mb-8">İletişime Geçin</h2>
+        <div class="flex justify-center gap-8 mb-8">
+          <a
+            href="https://www.linkedin.com/in/gokhan-birkin/"
+            class="text-gray-400 hover:text-white text-2xl"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a
+            href="mailto:gkandth@gmail.com"
+            class="text-gray-400 hover:text-white text-2xl"
+            ><i class="fas fa-envelope"></i
+          ></a>
+          <a href="#" class="text-gray-400 hover:text-white text-2xl"
+            ><i class="fab fa-github"></i
+          ></a>
+        </div>
+        <p class="text-gray-600">© 2026 SmartDolap. Süleyman Gökhan Birkin.</p>
+      </div>
+    </footer>
+
+    <script>
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".screenshot-item");
+      const dots = document.querySelectorAll(".slider-dot");
+
+      function showSlide(index) {
+        // Hide all slides
+        slides.forEach((slide) => slide.classList.remove("active"));
+        dots.forEach((dot) => dot.classList.remove("active"));
+
+        // Show current slide
+        if (index >= slides.length) {
+          currentSlide = 0;
+        } else if (index < 0) {
+          currentSlide = slides.length - 1;
+        } else {
+          currentSlide = index;
+        }
+
+        slides[currentSlide].classList.add("active");
+        dots[currentSlide].classList.add("active");
+      }
+
+      function changeSlide(direction) {
+        showSlide(currentSlide + direction);
+      }
+
+      function goToSlide(index) {
+        showSlide(index);
+      }
+
+      // Auto-slide every 4 seconds
+      setInterval(() => {
+        changeSlide(1);
+      }, 4000);
+    </script>
+  </body>
+</html>
