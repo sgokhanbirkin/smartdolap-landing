@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SmartDolap | AI Destekli Sürdürülebilir Mutfak</title>
+    <title>SmartDolap | Akıllı Kiler ve Tarif Öneri Asistanı</title>
+    <meta name="description" content="SmartDolap, evdeki malzemeleri yöneten ve yapay zeka destekli tarif önerileri sunan akıllı mutfak asistanıdır. Gıda israfını önle, akıllı tarifler al." />
     <script src="https://cdn.tailwindcss.com"></script>
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
@@ -33,6 +34,25 @@
         width: 2rem !important;
         border-radius: 9999px;
       }
+      .stat-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+      }
+      .tech-icon {
+        transition: transform 0.3s;
+      }
+      .tech-icon:hover {
+        transform: scale(1.1);
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #22c55e 0%, #3b82f6 50%, #8b5cf6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
     </style>
   </head>
   <body class="bg-gray-900 text-white font-sans">
@@ -48,24 +68,34 @@
           >SmartDolap</span
         >
       </div>
-      <a
-        href="#contact"
-        class="hidden md:block bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-full font-medium transition"
-        >İletişime Geç</a
-      >
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#features" class="text-gray-300 hover:text-white transition">Özellikler</a>
+        <a href="#architecture" class="text-gray-300 hover:text-white transition">Mimari</a>
+        <a href="#tech-stack" class="text-gray-300 hover:text-white transition">Teknoloji</a>
+        <a href="#metrics" class="text-gray-300 hover:text-white transition">Metrikler</a>
+        <a
+          href="#contact"
+          class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-full font-medium transition"
+          >İletişime Geç</a
+        >
+      </div>
     </nav>
 
     <header
       class="container mx-auto px-6 py-20 text-center md:text-left flex flex-col md:flex-row items-center"
     >
       <div class="md:w-1/2">
+        <p class="text-green-400 text-sm uppercase tracking-wider mb-4 font-semibold">
+          🍽️ Akıllı Kiler ve Tarif Öneri Asistanı
+        </p>
         <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
-          Gıda İsrafını Önleyen <br />
-          <span class="text-green-400">Yapay Zeka Şefi</span>
+          Mutfaktaki İsrafı Azalt,<br />
+          <span class="gradient-text">Yemek Yapmayı Kolaylaştır</span>
         </h1>
         <p class="text-gray-400 text-lg mb-8">
-          SmartDolap, evdeki malzemelere göre "Atıksız Tarifler" üreten ve
-          market alışverişini yapay zeka ile yöneten akıllı mutfak asistanıdır.
+          SmartDolap, evdeki malzemeleri yöneten ve bu malzemelere göre 
+          <strong class="text-white">GPT-4o destekli</strong> tarif önerileri sunan 
+          <strong class="text-white">3 bileşenli</strong> bir sistemdir.
         </p>
         <div
           class="flex flex-col md:flex-row gap-4 justify-center md:justify-start"
@@ -82,6 +112,12 @@
           >
             Nasıl Çalışır?
           </a>
+        </div>
+        <!-- Demo Credentials -->
+        <div class="mt-8 p-4 bg-gray-800/50 rounded-xl border border-gray-700 inline-block">
+          <p class="text-sm text-gray-400 mb-2">🔑 Demo Hesabı:</p>
+          <p class="text-sm"><span class="text-gray-500">Email:</span> <code class="text-green-400">demo@smartdolap.app</code></p>
+          <p class="text-sm"><span class="text-gray-500">Şifre:</span> <code class="text-green-400">Demo123!</code></p>
         </div>
       </div>
       <div class="md:w-1/2 mt-12 md:mt-0 relative">
@@ -142,6 +178,22 @@
                 class="w-full h-auto rounded-3xl shadow-2xl border-4 border-gray-700"
               />
             </div>
+            <!-- Screenshot 7: Market Liste -->
+            <div class="screenshot-item">
+              <img
+                src="screenshots/app-market-liste.png"
+                alt="Akıllı Alışveriş Listesi"
+                class="w-full h-auto rounded-3xl shadow-2xl border-4 border-gray-700"
+              />
+            </div>
+            <!-- Screenshot 8: Profil -->
+            <div class="screenshot-item">
+              <img
+                src="screenshots/app-profil.png"
+                alt="Profil ve Gamification"
+                class="w-full h-auto rounded-3xl shadow-2xl border-4 border-gray-700"
+              />
+            </div>
           </div>
 
           <!-- Slider Dots -->
@@ -170,62 +222,267 @@
               onclick="goToSlide(5)"
               class="slider-dot w-2.5 h-2.5 rounded-full bg-gray-500 transition-all duration-300 hover:scale-125"
             ></button>
+            <button
+              onclick="goToSlide(6)"
+              class="slider-dot w-2.5 h-2.5 rounded-full bg-gray-500 transition-all duration-300 hover:scale-125"
+            ></button>
+            <button
+              onclick="goToSlide(7)"
+              class="slider-dot w-2.5 h-2.5 rounded-full bg-gray-500 transition-all duration-300 hover:scale-125"
+            ></button>
           </div>
         </div>
       </div>
     </header>
 
+    <!-- Problem & Solution Section -->
     <section id="features" class="bg-gray-800 py-20">
       <div class="container mx-auto px-6">
         <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold mb-4">Sorun ve Çözüm</h2>
+          <h2 class="text-3xl font-bold mb-4">❓ Problem ve Çözüm</h2>
           <p class="text-gray-400">
-            Türkiye'de her yıl 18 milyon ton gıda evlerde israf ediliyor.
+            SmartDolap'ın sunduğu akıllı çözümler
           </p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div
-            class="bg-gray-900 p-8 rounded-2xl border border-gray-700 hover:border-green-500 transition"
+            class="bg-gray-900 p-6 rounded-2xl border border-gray-700 hover:border-red-500 transition stat-card"
           >
-            <div
-              class="bg-green-500/10 w-14 h-14 rounded-full flex items-center justify-center text-green-400 mb-6"
-            >
-              <i class="fas fa-trash-alt text-2xl"></i>
+            <div class="text-red-400 text-3xl mb-4"><i class="fas fa-question-circle"></i></div>
+            <h3 class="text-lg font-bold mb-2 text-red-400">Problem</h3>
+            <p class="text-gray-400 text-sm mb-4">Buzdolabında ne var bilmiyoruz</p>
+            <div class="border-t border-gray-700 pt-4">
+              <h4 class="text-green-400 font-semibold mb-2">✅ Çözüm</h4>
+              <p class="text-gray-300 text-sm"><strong>Akıllı Kiler</strong> - Tek bakışta envanter</p>
             </div>
-            <h3 class="text-xl font-bold mb-4">İsrafı Önler</h3>
-            <p class="text-gray-400">
-              SKT takibi yapar ve ürün bozulmadan önce uyarı vererek gıdanın
-              çöpe gitmesini engeller.
-            </p>
           </div>
+          
           <div
-            class="bg-gray-900 p-8 rounded-2xl border border-gray-700 hover:border-blue-500 transition"
+            class="bg-gray-900 p-6 rounded-2xl border border-gray-700 hover:border-orange-500 transition stat-card"
           >
-            <div
-              class="bg-blue-500/10 w-14 h-14 rounded-full flex items-center justify-center text-blue-400 mb-6"
-            >
-              <i class="fas fa-robot text-2xl"></i>
+            <div class="text-orange-400 text-3xl mb-4"><i class="fas fa-utensils"></i></div>
+            <h3 class="text-lg font-bold mb-2 text-orange-400">Problem</h3>
+            <p class="text-gray-400 text-sm mb-4">"Ne yapsam" sorusu her gün</p>
+            <div class="border-t border-gray-700 pt-4">
+              <h4 class="text-green-400 font-semibold mb-2">✅ Çözüm</h4>
+              <p class="text-gray-300 text-sm"><strong>AI Tarif Önerileri</strong> - GPT-4o ile öneriler</p>
             </div>
-            <h3 class="text-xl font-bold mb-4">AI Şef (Generative Chef)</h3>
-            <p class="text-gray-400">
-              "Dolapta sadece yumurta ve domates var" deyin, yapay zeka size
-              özel atıksız tarifler üretsin.
-            </p>
           </div>
+          
           <div
-            class="bg-gray-900 p-8 rounded-2xl border border-gray-700 hover:border-purple-500 transition"
+            class="bg-gray-900 p-6 rounded-2xl border border-gray-700 hover:border-yellow-500 transition stat-card"
           >
-            <div
-              class="bg-purple-500/10 w-14 h-14 rounded-full flex items-center justify-center text-purple-400 mb-6"
-            >
-              <i class="fas fa-chart-line text-2xl"></i>
+            <div class="text-yellow-400 text-3xl mb-4"><i class="fas fa-shopping-cart"></i></div>
+            <h3 class="text-lg font-bold mb-2 text-yellow-400">Problem</h3>
+            <p class="text-gray-400 text-sm mb-4">Tariflerdeki malzemeler evde yok</p>
+            <div class="border-t border-gray-700 pt-4">
+              <h4 class="text-green-400 font-semibold mb-2">✅ Çözüm</h4>
+              <p class="text-gray-300 text-sm"><strong>Akıllı Eşleme</strong> - Eldekilerle yapılabilenler</p>
             </div>
-            <h3 class="text-xl font-bold mb-4">B2B Veri İçgörüsü</h3>
-            <p class="text-gray-400">
-              Market zincirleri için ev içi tüketim verisi ve otomatik sipariş
-              entegrasyonu sağlar.
-            </p>
+          </div>
+          
+          <div
+            class="bg-gray-900 p-6 rounded-2xl border border-gray-700 hover:border-purple-500 transition stat-card"
+          >
+            <div class="text-purple-400 text-3xl mb-4"><i class="fas fa-users"></i></div>
+            <h3 class="text-lg font-bold mb-2 text-purple-400">Problem</h3>
+            <p class="text-gray-400 text-sm mb-4">Aile bireylerinin farklı tercihleri</p>
+            <div class="border-t border-gray-700 pt-4">
+              <h4 class="text-green-400 font-semibold mb-2">✅ Çözüm</h4>
+              <p class="text-gray-300 text-sm"><strong>Kişiselleştirme</strong> - Vegan, keto, glutensiz</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Architecture Section -->
+    <section id="architecture" class="py-20 container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">🏗 Sistem Mimarisi</h2>
+        <p class="text-gray-400">SmartDolap Ekosistemi - 3 Bileşenli Mimari</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Mobile App -->
+        <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/30 p-8 rounded-2xl border border-blue-500/50 stat-card">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="bg-blue-500/20 w-16 h-16 rounded-2xl flex items-center justify-center">
+              <i class="fas fa-mobile-alt text-blue-400 text-3xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold">Mobil Uygulama</h3>
+              <p class="text-blue-400">Flutter (iOS/Android)</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex justify-between">
+              <span class="text-gray-400">Feature Modülü</span>
+              <span class="text-white font-semibold">13</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Dart Dosyası</span>
+              <span class="text-white font-semibold">357+</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Kod Satırı</span>
+              <span class="text-white font-semibold">50,000+</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Durum</span>
+              <span class="text-green-400 font-semibold">✅ Production</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="bg-gradient-to-br from-purple-900/50 to-purple-800/30 p-8 rounded-2xl border border-purple-500/50 stat-card">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="bg-purple-500/20 w-16 h-16 rounded-2xl flex items-center justify-center">
+              <i class="fas fa-desktop text-purple-400 text-3xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold">Admin Panel</h3>
+              <p class="text-purple-400">React + Vite</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex justify-between">
+              <span class="text-gray-400">Sayfa</span>
+              <span class="text-white font-semibold">8</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Bileşen</span>
+              <span class="text-white font-semibold">39</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Kod Satırı</span>
+              <span class="text-white font-semibold">5,000+</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Durum</span>
+              <span class="text-green-400 font-semibold">✅ Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="bg-gradient-to-br from-orange-900/50 to-orange-800/30 p-8 rounded-2xl border border-orange-500/50 stat-card">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="bg-orange-500/20 w-16 h-16 rounded-2xl flex items-center justify-center">
+              <i class="fas fa-cloud text-orange-400 text-3xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold">Backend API</h3>
+              <p class="text-orange-400">Firebase Functions</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex justify-between">
+              <span class="text-gray-400">Endpoint</span>
+              <span class="text-white font-semibold">23+</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Dosya</span>
+              <span class="text-white font-semibold">31</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Kod Satırı</span>
+              <span class="text-white font-semibold">4,330+</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Durum</span>
+              <span class="text-green-400 font-semibold">✅ Production Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Firebase Services -->
+      <div class="mt-12 bg-gray-800/50 rounded-2xl p-8 border border-gray-700">
+        <h3 class="text-xl font-bold mb-6 text-center">🔥 Firebase Services</h3>
+        <div class="flex flex-wrap justify-center gap-4">
+          <span class="bg-yellow-500/20 text-yellow-400 px-4 py-2 rounded-full text-sm font-medium">Auth</span>
+          <span class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-sm font-medium">Firestore</span>
+          <span class="bg-blue-500/20 text-blue-400 px-4 py-2 rounded-full text-sm font-medium">Storage</span>
+          <span class="bg-purple-500/20 text-purple-400 px-4 py-2 rounded-full text-sm font-medium">Cloud Functions</span>
+          <span class="bg-green-500/20 text-green-400 px-4 py-2 rounded-full text-sm font-medium">Hosting</span>
+        </div>
+      </div>
+
+      <!-- External APIs -->
+      <div class="mt-6 bg-gray-800/50 rounded-2xl p-8 border border-gray-700">
+        <h3 class="text-xl font-bold mb-6 text-center">🤖 External APIs</h3>
+        <div class="flex flex-wrap justify-center gap-4">
+          <span class="bg-green-500/20 text-green-400 px-4 py-2 rounded-full text-sm font-medium">OpenAI GPT-4o</span>
+          <span class="bg-teal-500/20 text-teal-400 px-4 py-2 rounded-full text-sm font-medium">Pexels Images</span>
+          <span class="bg-cyan-500/20 text-cyan-400 px-4 py-2 rounded-full text-sm font-medium">OpenFoodFacts Barcodes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile App Features -->
+    <section class="bg-gray-800 py-20">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold mb-4">📱 Mobil Uygulama Modülleri</h2>
+          <p class="text-gray-400">13 Feature Modülü ile Kapsamlı Özellikler</p>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 hover:border-green-500 transition text-center stat-card">
+            <div class="text-4xl mb-4">🔐</div>
+            <h4 class="font-bold mb-2">Auth</h4>
+            <p class="text-gray-400 text-sm">Email, Firebase Auth</p>
+          </div>
+          <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 hover:border-green-500 transition text-center stat-card">
+            <div class="text-4xl mb-4">🏠</div>
+            <h4 class="font-bold mb-2">Household</h4>
+            <p class="text-gray-400 text-sm">QR ile katılım, aile paylaşımı</p>
+          </div>
+          <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 hover:border-green-500 transition text-center stat-card">
+            <div class="text-4xl mb-4">📦</div>
+            <h4 class="font-bold mb-2">Pantry</h4>
+            <p class="text-gray-400 text-sm">Barkod tarama, SKT takibi</p>
+          </div>
+          <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 hover:border-green-500 transition text-center stat-card">
+            <div class="text-4xl mb-4">🍳</div>
+            <h4 class="font-bold mb-2">Recipes</h4>
+            <p class="text-gray-400 text-sm">AI önerileri, favoriler</p>
+          </div>
+          <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 hover:border-green-500 transition text-center stat-card">
+            <div class="text-4xl mb-4">🥗</div>
+            <h4 class="font-bold mb-2">Preferences</h4>
+            <p class="text-gray-400 text-sm">Diyet, mutfak, alerji</p>
+          </div>
+          <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 hover:border-green-500 transition text-center stat-card">
+            <div class="text-4xl mb-4">👤</div>
+            <h4 class="font-bold mb-2">Profile</h4>
+            <p class="text-gray-400 text-sm">XP, rozetler, istatistikler</p>
+          </div>
+          <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 hover:border-green-500 transition text-center stat-card">
+            <div class="text-4xl mb-4">🎮</div>
+            <h4 class="font-bold mb-2">Gamification</h4>
+            <p class="text-gray-400 text-sm">Seviye, başarılar</p>
+          </div>
+          <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 hover:border-green-500 transition text-center stat-card">
+            <div class="text-4xl mb-4">🛒</div>
+            <h4 class="font-bold mb-2">Shopping</h4>
+            <p class="text-gray-400 text-sm">Liste, PDF export</p>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center">
+          <div class="inline-block bg-gray-900 px-6 py-3 rounded-xl border border-gray-700">
+            <span class="text-gray-400">Mimari:</span>
+            <span class="text-white font-semibold ml-2">MVVM + Clean Architecture</span>
+            <span class="mx-2 text-gray-600">|</span>
+            <span class="text-gray-400">State:</span>
+            <span class="text-white font-semibold ml-2">Cubit</span>
+            <span class="mx-2 text-gray-600">|</span>
+            <span class="text-gray-400">Cache:</span>
+            <span class="text-white font-semibold ml-2">Hive</span>
           </div>
         </div>
       </div>
@@ -258,130 +515,222 @@
       </div>
     </section>
 
-    <!-- How It Works Section -->
+    <!-- Backend API Features -->
     <section class="py-20 container mx-auto px-6">
       <div class="text-center mb-16">
-        <h2 class="text-4xl font-bold mb-4">Nasıl Çalışır?</h2>
-        <p class="text-gray-400">3 basit adımda akıllı mutfak deneyimi</p>
+        <h2 class="text-3xl font-bold mb-4">☁️ Backend API Özellikleri</h2>
+        <p class="text-gray-400">Production Ready - 23+ Endpoint</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="text-center">
-          <div
-            class="bg-gradient-to-br from-green-500 to-green-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold"
-          >
-            1
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <i class="fas fa-barcode text-green-400 text-2xl"></i>
+            <span class="text-green-400 text-sm font-bold">%80 Hızlı</span>
           </div>
-          <h3 class="text-xl font-bold mb-4">Ürünleri Ekle</h3>
-          <p class="text-gray-400">
-            Fotoğraf çek, barkod tara veya sesli komut ver. AI otomatik olarak
-            ürünleri tanıyıp SKT'yi izlemeye başlar.
-          </p>
+          <h4 class="font-bold mb-2">Toplu Barkod Tarama</h4>
+          <p class="text-gray-400 text-sm">50 barkod/istek</p>
         </div>
-
-        <div class="text-center">
-          <div
-            class="bg-gradient-to-br from-blue-500 to-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold"
-          >
-            2
+        
+        <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <i class="fas fa-image text-blue-400 text-2xl"></i>
+            <span class="text-blue-400 text-sm font-bold">3-5x Hızlı</span>
           </div>
-          <h3 class="text-xl font-bold mb-4">Tarif Al</h3>
-          <p class="text-gray-400">
-            "Bugün ne pişirsem?" AI Şef, dolabındaki malzemelere göre atıksız
-            tarifler önerir ve adım adım rehberlik eder.
-          </p>
+          <h4 class="font-bold mb-2">Görsel Önbellekleme</h4>
+          <p class="text-gray-400 text-sm">Firebase Storage</p>
         </div>
-
-        <div class="text-center">
-          <div
-            class="bg-gradient-to-br from-purple-500 to-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold"
-          >
-            3
+        
+        <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <i class="fas fa-language text-purple-400 text-2xl"></i>
+            <span class="text-purple-400 text-sm font-bold">%95 Türkçe</span>
           </div>
-          <h3 class="text-xl font-bold mb-4">Akıllı Alışveriş</h3>
-          <p class="text-gray-400">
-            Eksik ürünleri tespit et, AI'dan alışveriş listesi oluştur ve market
-            entegrasyonu ile sipariş ver.
-          </p>
+          <h4 class="font-bold mb-2">Türkçe İsim Desteği</h4>
+          <p class="text-gray-400 text-sm">AI çevirisi</p>
+        </div>
+        
+        <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <i class="fas fa-chart-pie text-orange-400 text-2xl"></i>
+            <span class="text-orange-400 text-sm font-bold">13 Kategori</span>
+          </div>
+          <h4 class="font-bold mb-2">Kategori Standardizasyonu</h4>
+          <p class="text-gray-400 text-sm">Fuzzy matching</p>
         </div>
       </div>
     </section>
 
-    <!-- Statistics Section -->
-    <section class="bg-gray-800 py-20">
+    <!-- Tech Stack Section -->
+    <section id="tech-stack" class="bg-gray-800 py-20">
       <div class="container mx-auto px-6">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold mb-4">Etki & Potansiyel</h2>
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold mb-4">🛠 Teknoloji Altyapısı</h2>
+          <p class="text-gray-400">Tam Stack Özeti</p>
         </div>
-        <div class="grid md:grid-cols-4 gap-8 text-center">
-          <div>
-            <div class="text-4xl font-bold text-green-400 mb-2">18M</div>
-            <p class="text-gray-400">Ton/yıl gıda israfı (TR)</p>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="space-y-4">
+            <h3 class="text-xl font-bold text-green-400 mb-6">Frontend</h3>
+            <div class="bg-gray-900 p-4 rounded-xl flex items-center gap-4 tech-icon">
+              <div class="bg-blue-500/20 w-12 h-12 rounded-lg flex items-center justify-center">
+                <i class="fab fa-flutter text-blue-400 text-xl"></i>
+              </div>
+              <div>
+                <p class="font-semibold">Flutter 3.24+</p>
+                <p class="text-gray-400 text-sm">iOS & Android</p>
+              </div>
+            </div>
+            <div class="bg-gray-900 p-4 rounded-xl flex items-center gap-4 tech-icon">
+              <div class="bg-cyan-500/20 w-12 h-12 rounded-lg flex items-center justify-center">
+                <i class="fab fa-react text-cyan-400 text-xl"></i>
+              </div>
+              <div>
+                <p class="font-semibold">React 18 + Vite</p>
+                <p class="text-gray-400 text-sm">Admin Panel</p>
+              </div>
+            </div>
+            <div class="bg-gray-900 p-4 rounded-xl flex items-center gap-4 tech-icon">
+              <div class="bg-blue-500/20 w-12 h-12 rounded-lg flex items-center justify-center">
+                <i class="fab fa-js text-blue-400 text-xl"></i>
+              </div>
+              <div>
+                <p class="font-semibold">TypeScript</p>
+                <p class="text-gray-400 text-sm">Strict Mode</p>
+              </div>
+            </div>
           </div>
-          <div>
-            <div class="text-4xl font-bold text-blue-400 mb-2">25M+</div>
-            <p class="text-gray-400">Hane sayısı (Türkiye)</p>
+
+          <div class="space-y-4">
+            <h3 class="text-xl font-bold text-orange-400 mb-6">Backend</h3>
+            <div class="bg-gray-900 p-4 rounded-xl flex items-center gap-4 tech-icon">
+              <div class="bg-orange-500/20 w-12 h-12 rounded-lg flex items-center justify-center">
+                <i class="fas fa-fire text-orange-400 text-xl"></i>
+              </div>
+              <div>
+                <p class="font-semibold">Firebase Functions</p>
+                <p class="text-gray-400 text-sm">TypeScript + Express</p>
+              </div>
+            </div>
+            <div class="bg-gray-900 p-4 rounded-xl flex items-center gap-4 tech-icon">
+              <div class="bg-yellow-500/20 w-12 h-12 rounded-lg flex items-center justify-center">
+                <i class="fas fa-database text-yellow-400 text-xl"></i>
+              </div>
+              <div>
+                <p class="font-semibold">Cloud Firestore</p>
+                <p class="text-gray-400 text-sm">NoSQL Database</p>
+              </div>
+            </div>
+            <div class="bg-gray-900 p-4 rounded-xl flex items-center gap-4 tech-icon">
+              <div class="bg-red-500/20 w-12 h-12 rounded-lg flex items-center justify-center">
+                <i class="fas fa-lock text-red-400 text-xl"></i>
+              </div>
+              <div>
+                <p class="font-semibold">Firebase Auth</p>
+                <p class="text-gray-400 text-sm">Email/Password</p>
+              </div>
+            </div>
           </div>
-          <div>
-            <div class="text-4xl font-bold text-purple-400 mb-2">₺10K+</div>
-            <p class="text-gray-400">Aylık tasarruf/hane</p>
-          </div>
-          <div>
-            <div class="text-4xl font-bold text-yellow-400 mb-2">B2B</div>
-            <p class="text-gray-400">Market entegrasyonu</p>
+
+          <div class="space-y-4">
+            <h3 class="text-xl font-bold text-purple-400 mb-6">AI & APIs</h3>
+            <div class="bg-gray-900 p-4 rounded-xl flex items-center gap-4 tech-icon">
+              <div class="bg-green-500/20 w-12 h-12 rounded-lg flex items-center justify-center">
+                <i class="fas fa-brain text-green-400 text-xl"></i>
+              </div>
+              <div>
+                <p class="font-semibold">OpenAI GPT-4o Mini</p>
+                <p class="text-gray-400 text-sm">Tarif Üretimi</p>
+              </div>
+            </div>
+            <div class="bg-gray-900 p-4 rounded-xl flex items-center gap-4 tech-icon">
+              <div class="bg-teal-500/20 w-12 h-12 rounded-lg flex items-center justify-center">
+                <i class="fas fa-camera text-teal-400 text-xl"></i>
+              </div>
+              <div>
+                <p class="font-semibold">Pexels API</p>
+                <p class="text-gray-400 text-sm">Tarif Görselleri</p>
+              </div>
+            </div>
+            <div class="bg-gray-900 p-4 rounded-xl flex items-center gap-4 tech-icon">
+              <div class="bg-cyan-500/20 w-12 h-12 rounded-lg flex items-center justify-center">
+                <i class="fas fa-barcode text-cyan-400 text-xl"></i>
+              </div>
+              <div>
+                <p class="font-semibold">OpenFoodFacts</p>
+                <p class="text-gray-400 text-sm">Ürün Bilgisi</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Technology Stack Section -->
-    <section class="py-20 container mx-auto px-6">
-      <div class="flex flex-col md:flex-row items-center gap-12">
-        <div class="md:w-1/2">
-          <h2 class="text-3xl font-bold mb-6">Güçlü Teknoloji Altyapısı</h2>
-          <ul class="space-y-4">
-            <li class="flex items-center gap-4">
-              <i class="fab fa-react text-blue-400 text-2xl w-8"></i>
-              <span
-                ><strong>Flutter:</strong> iOS & Android Cross-Platform Yüksek
-                Performans</span
-              >
-            </li>
-            <li class="flex items-center gap-4">
-              <i class="fab fa-node text-green-500 text-2xl w-8"></i>
-              <span
-                ><strong>Node.js:</strong> Ölçeklenebilir Bulut Mimarisi</span
-              >
-            </li>
-            <li class="flex items-center gap-4">
-              <i class="fas fa-brain text-purple-500 text-2xl w-8"></i>
-              <span
-                ><strong>Fine-Tuned AI:</strong> Yerel ve global mutfaklar için
-                özelleştirilmiş model</span
-              >
-            </li>
-            <li class="flex items-center gap-4">
-              <i class="fas fa-database text-orange-500 text-2xl w-8"></i>
-              <span
-                ><strong>Cloud-Native:</strong> Yüksek erişilebilirlik ve
-                güvenlik</span
-              >
-            </li>
-          </ul>
+    <!-- Technical Metrics Section -->
+    <section id="metrics" class="py-20 container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold mb-4">📊 Teknik Metrikler</h2>
+        <p class="text-gray-400">Tüm Projeler Özeti</p>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6 mb-12">
+        <div class="bg-gradient-to-br from-green-900/50 to-green-800/30 p-6 rounded-2xl border border-green-500/50 text-center stat-card">
+          <div class="text-5xl font-bold text-green-400 mb-2">427+</div>
+          <p class="text-gray-400">Toplam Dosya</p>
         </div>
-        <div class="md:w-1/2 bg-gray-800 p-8 rounded-2xl">
-          <h3 class="text-xl font-bold mb-4">Gelecek Vizyonu</h3>
-          <p class="text-gray-400 mb-4">
-            Yatırım sonrası hedefimiz, sadece genel geçer modeller yerine,
-            kullanıcı damak tadını öğrenen ve Netflix benzeri öneri sunan
-            <strong>Recommendation Engine</strong> geliştirmektir.
-          </p>
-          <div class="h-2 bg-gray-700 rounded-full mt-6">
-            <div class="h-2 bg-blue-500 rounded-full w-3/4"></div>
+        <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/30 p-6 rounded-2xl border border-blue-500/50 text-center stat-card">
+          <div class="text-5xl font-bold text-blue-400 mb-2">59K+</div>
+          <p class="text-gray-400">Kod Satırı</p>
+        </div>
+        <div class="bg-gradient-to-br from-purple-900/50 to-purple-800/30 p-6 rounded-2xl border border-purple-500/50 text-center stat-card">
+          <div class="text-5xl font-bold text-purple-400 mb-2">0</div>
+          <p class="text-gray-400">Lint Warning</p>
+        </div>
+        <div class="bg-gradient-to-br from-yellow-900/50 to-yellow-800/30 p-6 rounded-2xl border border-yellow-500/50 text-center stat-card">
+          <div class="text-5xl font-bold text-yellow-400 mb-2">0</div>
+          <p class="text-gray-400">Lint Error</p>
+        </div>
+      </div>
+
+      <!-- Performance Improvements -->
+      <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700">
+        <h3 class="text-xl font-bold mb-8 text-center">🚀 Performans İyileştirmeleri</h3>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-gray-400">Kategori Doğruluğu</span>
+              <span class="text-green-400 font-bold">70% → 95% (+25%)</span>
+            </div>
+            <div class="h-3 bg-gray-700 rounded-full">
+              <div class="h-3 bg-gradient-to-r from-yellow-500 to-green-500 rounded-full" style="width: 95%"></div>
+            </div>
           </div>
-          <div class="flex justify-between text-sm text-gray-500 mt-2">
-            <span>MVP Hazır</span>
-            <span>Global Scale</span>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-gray-400">Görsel Yükleme</span>
+              <span class="text-green-400 font-bold">2-3s → 0.5s (-70%)</span>
+            </div>
+            <div class="h-3 bg-gray-700 rounded-full">
+              <div class="h-3 bg-gradient-to-r from-red-500 to-green-500 rounded-full" style="width: 83%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-gray-400">Toplu Tarama (10)</span>
+              <span class="text-green-400 font-bold">10s → 1-2s (-80%)</span>
+            </div>
+            <div class="h-3 bg-gray-700 rounded-full">
+              <div class="h-3 bg-gradient-to-r from-orange-500 to-green-500 rounded-full" style="width: 85%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="text-gray-400">Türkçe İsim</span>
+              <span class="text-green-400 font-bold">40% → 95% (+55%)</span>
+            </div>
+            <div class="h-3 bg-gray-700 rounded-full">
+              <div class="h-3 bg-gradient-to-r from-purple-500 to-green-500 rounded-full" style="width: 95%"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -391,84 +740,131 @@
     <section class="bg-gray-800 py-20">
       <div class="container mx-auto px-6">
         <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold mb-4">Ürün Yol Haritası</h2>
-          <p class="text-gray-400">Kısa ve uzun vadeli hedeflerimiz</p>
+          <h2 class="text-3xl font-bold mb-4">🚀 Gelecek Planları</h2>
+          <p class="text-gray-400">Kısa, orta ve uzun vadeli hedefler</p>
         </div>
 
-        <div class="max-w-4xl mx-auto">
-          <div class="space-y-8">
-            <!-- Q1 2026 -->
-            <div class="flex gap-6 items-start">
-              <div
-                class="flex-shrink-0 w-32 text-right text-green-400 font-bold"
-              >
-                Q1 2026
+        <div class="max-w-5xl mx-auto">
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Short Term -->
+            <div class="bg-gray-900 rounded-2xl p-6 border border-green-500">
+              <div class="flex items-center gap-3 mb-6">
+                <div class="bg-green-500/20 w-12 h-12 rounded-full flex items-center justify-center">
+                  <span class="text-green-400 font-bold">1-2</span>
+                </div>
+                <div>
+                  <h3 class="font-bold">Kısa Vadeli</h3>
+                  <p class="text-green-400 text-sm">Ay</p>
+                </div>
               </div>
-              <div
-                class="flex-grow bg-gray-900 p-6 rounded-xl border border-green-500"
-              >
-                <h4 class="font-bold text-lg mb-2">MVP Launch & Beta Test</h4>
-                <p class="text-gray-400">
-                  İlk kullanıcı grubu ile test, geri bildirim toplama ve
-                  iyileştirme
-                </p>
-              </div>
+              <ul class="space-y-3">
+                <li class="flex items-start gap-2">
+                  <span class="text-green-400">✅</span>
+                  <span class="text-gray-300 text-sm">Backend Phase 1 & 2 tamamlandı</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-400">🔄</span>
+                  <span class="text-gray-300 text-sm">Admin Panel ürün CRUD</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-400">📲</span>
+                  <span class="text-gray-300 text-sm">Bildirimler (SKT uyarıları)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-400">🔄</span>
+                  <span class="text-gray-300 text-sm">Offline sync iyileştirmesi</span>
+                </li>
+              </ul>
             </div>
 
-            <!-- Q2 2026 -->
-            <div class="flex gap-6 items-start">
-              <div
-                class="flex-shrink-0 w-32 text-right text-blue-400 font-bold"
-              >
-                Q2 2026
+            <!-- Medium Term -->
+            <div class="bg-gray-900 rounded-2xl p-6 border border-blue-500">
+              <div class="flex items-center gap-3 mb-6">
+                <div class="bg-blue-500/20 w-12 h-12 rounded-full flex items-center justify-center">
+                  <span class="text-blue-400 font-bold">3-6</span>
+                </div>
+                <div>
+                  <h3 class="font-bold">Orta Vadeli</h3>
+                  <p class="text-blue-400 text-sm">Ay</p>
+                </div>
               </div>
-              <div
-                class="flex-grow bg-gray-900 p-6 rounded-xl border border-blue-500"
-              >
-                <h4 class="font-bold text-lg mb-2">Market Entegrasyonu</h4>
-                <p class="text-gray-400">
-                  Migros, Carrefour gibi büyük marketlerle B2B anlaşmaları ve
-                  API entegrasyonu
-                </p>
-              </div>
+              <ul class="space-y-3">
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-400">📷</span>
+                  <span class="text-gray-300 text-sm">Fiş okuma (OCR)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-400">📅</span>
+                  <span class="text-gray-300 text-sm">Haftalık meal planning</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-400">👥</span>
+                  <span class="text-gray-300 text-sm">Sosyal özellikler</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-400">📱</span>
+                  <span class="text-gray-300 text-sm">Home screen widget'ları</span>
+                </li>
+              </ul>
             </div>
 
-            <!-- Q3 2026 -->
-            <div class="flex gap-6 items-start">
-              <div
-                class="flex-shrink-0 w-32 text-right text-purple-400 font-bold"
-              >
-                Q3 2026
+            <!-- Long Term -->
+            <div class="bg-gray-900 rounded-2xl p-6 border border-purple-500">
+              <div class="flex items-center gap-3 mb-6">
+                <div class="bg-purple-500/20 w-12 h-12 rounded-full flex items-center justify-center">
+                  <span class="text-purple-400 font-bold">6+</span>
+                </div>
+                <div>
+                  <h3 class="font-bold">Uzun Vadeli</h3>
+                  <p class="text-purple-400 text-sm">Ay</p>
+                </div>
               </div>
-              <div
-                class="flex-grow bg-gray-900 p-6 rounded-xl border border-purple-500"
-              >
-                <h4 class="font-bold text-lg mb-2">AI Personalization</h4>
-                <p class="text-gray-400">
-                  Kullanıcı tercihlerini öğrenen akıllı öneri motoru ve sesli
-                  asistan entegrasyonu
-                </p>
-              </div>
-            </div>
-
-            <!-- 2027 -->
-            <div class="flex gap-6 items-start">
-              <div
-                class="flex-shrink-0 w-32 text-right text-yellow-400 font-bold"
-              >
-                2027
-              </div>
-              <div
-                class="flex-grow bg-gray-900 p-6 rounded-xl border border-yellow-500"
-              >
-                <h4 class="font-bold text-lg mb-2">Global Expansion</h4>
-                <p class="text-gray-400">
-                  Avrupa ve Orta Doğu pazarlarına açılım, çoklu dil ve mutfak
-                  desteği
-                </p>
-              </div>
+              <ul class="space-y-3">
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-400">🌐</span>
+                  <span class="text-gray-300 text-sm">Web uygulaması (Flutter Web)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-400">⌚</span>
+                  <span class="text-gray-300 text-sm">Akıllı saat desteği</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-400">🏠</span>
+                  <span class="text-gray-300 text-sm">Akıllı ev entegrasyonu</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-400">🛒</span>
+                  <span class="text-gray-300 text-sm">Online market siparişi</span>
+                </li>
+              </ul>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Target Audience Section -->
+    <section class="py-20 container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold mb-4">🎯 Hedef Kitle</h2>
+        <p class="text-gray-400">SmartDolap kimler için?</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+        <div class="bg-gray-800 p-8 rounded-2xl text-center border border-gray-700 hover:border-green-500 transition stat-card">
+          <div class="text-6xl mb-4">🏠</div>
+          <h3 class="text-xl font-bold mb-2">Evde Yemek Yapanlar</h3>
+          <p class="text-gray-400">Bireyler ve aileler için pratik çözümler</p>
+        </div>
+        <div class="bg-gray-800 p-8 rounded-2xl text-center border border-gray-700 hover:border-green-500 transition stat-card">
+          <div class="text-6xl mb-4">🥗</div>
+          <h3 class="text-xl font-bold mb-2">Sağlıklı Beslenme</h3>
+          <p class="text-gray-400">Diyet takibi ve besin değeri bilgileri</p>
+        </div>
+        <div class="bg-gray-800 p-8 rounded-2xl text-center border border-gray-700 hover:border-green-500 transition stat-card">
+          <div class="text-6xl mb-4">💰</div>
+          <h3 class="text-xl font-bold mb-2">Bütçe Kontrolü</h3>
+          <p class="text-gray-400">Gıda israfını azaltarak tasarruf</p>
         </div>
       </div>
     </section>
@@ -479,7 +875,7 @@
         class="bg-gradient-to-r from-green-500 to-blue-600 rounded-3xl p-12 text-center"
       >
         <h2 class="text-4xl font-bold mb-4">
-          Geleceğin Mutfağını Birlikte İnşa Edelim
+          "Akıllı mutfak, mutlu ev." 🏠✨
         </h2>
         <p class="text-lg mb-8 opacity-90">
           SmartDolap ile gıda israfını azaltmak ve sürdürülebilir bir gelecek
@@ -504,24 +900,45 @@
       </div>
     </section>
 
+    <!-- Developer Section -->
+    <section class="bg-gray-800 py-16">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+          <div class="text-center md:text-left">
+            <h3 class="text-2xl font-bold mb-2">👨‍💻 Geliştirici</h3>
+            <p class="text-3xl font-bold gradient-text">Gökhan Birkin</p>
+            <div class="mt-4 flex flex-wrap gap-4 justify-center md:justify-start">
+              <span class="bg-blue-500/20 text-blue-400 px-4 py-2 rounded-full text-sm">iOS</span>
+              <span class="bg-green-500/20 text-green-400 px-4 py-2 rounded-full text-sm">Android</span>
+              <span class="bg-purple-500/20 text-purple-400 px-4 py-2 rounded-full text-sm">Web (Admin)</span>
+            </div>
+            <p class="text-gray-400 mt-4">
+              <span class="text-green-400">●</span> Aktif Geliştirme
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer id="contact" class="bg-black py-12 border-t border-gray-800">
       <div class="container mx-auto px-6 text-center">
         <h2 class="text-2xl font-bold mb-8">İletişime Geçin</h2>
         <div class="flex justify-center gap-8 mb-8">
           <a
             href="https://www.linkedin.com/in/gokhan-birkin/"
-            class="text-gray-400 hover:text-white text-2xl"
+            class="text-gray-400 hover:text-white text-2xl transition"
             ><i class="fab fa-linkedin"></i
           ></a>
           <a
             href="mailto:gkandth@gmail.com"
-            class="text-gray-400 hover:text-white text-2xl"
+            class="text-gray-400 hover:text-white text-2xl transition"
             ><i class="fas fa-envelope"></i
           ></a>
-          <a href="#" class="text-gray-400 hover:text-white text-2xl"
+          <a href="#" class="text-gray-400 hover:text-white text-2xl transition"
             ><i class="fab fa-github"></i
           ></a>
         </div>
+        <p class="text-gray-400 text-sm mb-2">Son Güncelleme: 12 Ocak 2026</p>
         <p class="text-gray-600">© 2026 SmartDolap. Süleyman Gökhan Birkin.</p>
       </div>
     </footer>
